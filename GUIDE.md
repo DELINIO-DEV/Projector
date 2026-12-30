@@ -992,7 +992,7 @@ this machine today is by export: PDF or Excel.
   version of Windows was tried.
 - **The installer is not signed.** Windows SmartScreen may warn
   before it runs a copy that was downloaded. The installer's SHA-256
-  is in `SHA256SUMS.txt`, beside it.
+  is in `SHA256SUMS.txt`, beside this guide.
 - **One copy at a time.** Nothing stops a second copy of the app
   from starting, and a double click on a portfolio file while the
   app is open starts one. The copies share one recovery copy and one

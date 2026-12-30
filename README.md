@@ -28,7 +28,10 @@ is no account, no sign-in, no update check, and no telemetry.
 
 ## Download and install
 
-1. Download `DelinioProjector-Setup-1.14.exe` (46,128,626 bytes).
+1. Download `DelinioProjector-Setup-1.14.exe` (46,128,626 bytes). It
+   is not among this repository's files; it is attached to release
+   1.14 on the repository's Releases page, which the repository's
+   main page links to.
 2. Check the download. In PowerShell, in the folder you downloaded it
    to, this line answers `True` when the file is the one described
    here:
@@ -89,17 +92,19 @@ type. Your portfolio files are left alone, and so are the two folders
 named above; delete those by hand if you want the settings gone as
 well.
 
-## What is in this folder
+## What is in this repository
 
 | File | What |
 |---|---|
-| `DelinioProjector-Setup-1.14.exe` | The installer. |
 | `SHA256SUMS.txt` | The installer's SHA-256. |
 | `README.md` | This page. |
 | `GUIDE.md` | The user guide. |
 | `LICENSE` | The MIT License. |
 | `third-party` | Microsoft's license and notice files for the .NET runtime the installer carries. |
 | `images` | The three pictures on this page, taken of the sample portfolio. |
+
+The installer, `DelinioProjector-Setup-1.14.exe`, is attached to
+release 1.14 on the Releases page.
 
 ## License
 
