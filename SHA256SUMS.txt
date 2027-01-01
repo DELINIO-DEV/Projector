@@ -1,1 +1,1 @@
-045632f234cb8af4998d15fc7a2df20214d7d207aeb2e28fa5bf9a04b646be7f  DelinioProjector-Setup-1.14.exe
+1d339ba5595076b9532278cd8d338614724fc8ec7f7521f96471ee48ed5cc7ac  DelinioProjector-Setup-1.16.exe

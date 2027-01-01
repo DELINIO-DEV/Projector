@@ -1,4 +1,4 @@
-# Delinio Projector 1.14: user guide
+# Delinio Projector 1.16: user guide
 
 A Windows desktop app for running many projects at once. One portfolio
 file holds every project; each project is a list of tasks, groups,
@@ -69,17 +69,20 @@ stand-in. Your own stages go in its place; see Templates below.
   (starts with row 4), `5FS+2` (two working days after row 5 finishes),
   `6FF-1` (finishes a day before row 6 finishes). Separate several with
   commas. Ctrl+L links the selected rows in order. Groups picked along
-  with tasks are left out of the link, and the notice line says so;
-  pick groups only to link groups. The item's page offers the same as
-  dropdowns.
-- Start is an earliest start, not a fixed date: the item never starts
-  before it, and still waits for what it depends on. It may be a day
-  before the project's own start, or a day long past.
+  with tasks are left out of the link; pick groups only to link
+  groups. The item's page offers the same as dropdowns.
+- Start is the day the item starts. Type or pick it and the item
+  starts that day, sooner or later than it stood, before the
+  project's own start or long past; what it waits on gives way. An
+  item still moves later when what it depends on runs late. See A
+  date you set lands, under How the schedule is computed.
 - Due is a date the schedule never moves. See Due dates below.
 - Finish is the task's last working day. Type or pick it and the
   task's Days follow: the working days from its start to that day. A
-  day that is not worked is taken as the working day before it, and
-  the app says so. A group and a milestone take no finish, and the app
+  day that is not worked is taken as the working day before it. A
+  day before the task's start moves the task whole: it keeps its
+  working days and ends on that day. A milestone given a finish in
+  the table moves to that day. A group takes no finish, and the app
   says why.
 - Every Start, Finish and Due cell carries a small calendar at its
   right edge. Click it, or press F4 on the selected cell, to pick the
@@ -91,13 +94,54 @@ stand-in. Your own stages go in its place; see Templates below.
   it done.
 - Ctrl+I, or Enter on a row, opens the item's page. See The item's page
   below.
-- Ctrl+D marks the selected rows done, in review or not. Alt+arrows
-  indent, outdent and move rows.
+- Ctrl+D marks the selected rows done, in review or not. Alt+Up and
+  Alt+Down move the selected rows.
+- Ctrl+G groups the selected rows and Ctrl+U ungroups them. See Group
+  and Ungroup below.
 - Ctrl+Z undoes; Ctrl+Shift+Z or Ctrl+Y redoes. The History tab lists
   every step; double-click a step, or select it and press Go to Step,
-  to return to it.
-- Right-click the table's header to show or hide columns. Waiting on,
-  Requires and Var. start hidden.
+  to return to it. The step the portfolio already stands at does
+  nothing.
+- Right-click the table's header to show or hide columns. Requires
+  and Var. start hidden.
+
+**Lists and sliders in the table**
+
+- An Owner, a Depends on and a Waiting on cell carries a caret at its
+  right end. Click the caret, or press F4 on the selected cell, for
+  the list the item's page offers for that field. A click on the rest
+  of the cell picks the row; a double click or F2 types in it. A pick
+  from a list is one undo step.
+- Owner: No owner, then the people, then New..., which opens the
+  person form and puts the new person down as the owner. The present
+  owner is ticked.
+- Depends on: the project's other rows, ticked where the row depends
+  on one now. Pick a row and this one waits for it to finish; pick a
+  ticked row and the dependency is taken off. New task... and New
+  milestone... ask a name, make the row just ahead of this one, and
+  make this one depend on it. How it waits (start to start and the
+  rest) and a lag are typed in the cell or set on the item's page.
+- Waiting on: the project's open impediments, ticked where the row
+  waits on one. Pick one to wait on it; pick a ticked one to let the
+  row go from it. New impediment... opens the Add Impediment form for
+  the row. A group that holds rows has no such list: it waits through
+  what is in it.
+- A click on a Days or a Done cell opens a small slider under the
+  cell, the one on the item's page. Drag its dot; the figure beside
+  it follows, and the value is the item's when you let go, as one
+  undo step. Done runs from 0 to 100, and 100 puts the item in
+  review, as typing it does. Days runs from 1 to 60 working days, or
+  as far as the task already has; a longer length is typed in the
+  cell. A click on the cell again, a click elsewhere on the table, or
+  Esc puts the slider away.
+- Or press the middle button on a Days or a Done cell and drag left
+  or right: the slider shows at once and follows the pointer, and the
+  value is the item's when the button comes up. Esc while the button
+  is down drops it.
+- A milestone has no Days slider, and a group that holds rows has
+  neither: its length and its progress are those of what it holds.
+- A press on one of these cells that becomes a drag still moves the
+  row, and opens nothing.
 
 **Move a column**
 
@@ -136,6 +180,25 @@ together and keep their order.
 - Esc lets go without moving anything. A drop is one undo step.
 - A group that loses its last row to a drag stays a group.
 
+**Group and Ungroup**
+
+Task, Group (Ctrl+G) and Task, Ungroup (Ctrl+U). On the toolbar Group
+stands left of Ungroup.
+
+- Group wraps the picked rows in a new group, named "New group",
+  where they stand. It works at any level: rows picked inside a group
+  become a group inside that group.
+- Rows picked under one parent go into one group, in their order, at
+  the place of the first of them, even where they do not touch. Rows
+  picked under different parents get a group under each. A row picked
+  along with a group above it goes with that group.
+- Ungroup takes the picked rows out of their group and puts them
+  right below it, in their order. A picked row that is in no group is
+  left where it is; when none of the rows picked is in a group, the
+  app says so.
+- A group that loses its last row to Ungroup stays a group.
+- Each is one undo step.
+
 **Right-click**
 
 - On a row: Add Task, Add Group, Add Milestone, Add Impediment..., then
@@ -146,7 +209,7 @@ together and keep their order.
   Task, Add Group, Add Milestone. Each is added at the end.
 - Each entry that runs a command shows an icon: the toolbar's where
   the command has one there, and one drawn for the menu for Add
-  Impediment..., Item Details... and Mark Done. The entries under what
+  Impediment..., Details... and Mark Done. The entries under what
   a row waits on show none.
 - In a box you are typing in: Cut, Copy, Paste.
 - In the Portfolio view, on a project's row: New Project..., then Open
@@ -180,6 +243,13 @@ Every page and the workbook's Summary state the file they came from,
 the app's version, and the time. If the portfolio had unsaved changes
 when you exported, every page says so.
 
+An export that is written says nothing on screen; the file is where
+you chose to put it. Text too long for its cell in a PDF is cut
+where it stands and written in full on a closing page. An export
+that cannot be written says why. A workbook whose change record is
+longer than a worksheet is written without its oldest lines, and
+the notice line and the Summary sheet both say how many.
+
 **See the sample**
 
 Help, Open the Sample Portfolio shows four invented projects with every
@@ -201,11 +271,13 @@ An impediment is something an item cannot be finished without: a signed
 paper, an answer, a report. It has a name, and optionally the person it
 rests on and the day it is expected.
 
-- **Add one.** Right-click a row, Add Impediment...; or Item, Add
+- **Add one.** Right-click a row, Add Impediment...; or Task, Add
   Impediment...; or pick New impediment... under Waiting on in the
-  item's page. With several rows picked, all of them wait on the one.
-  A name the project already has attaches that impediment instead of
-  making a second.
+  item's page, or from the caret of the row's Waiting on cell. With
+  several rows picked, all of them wait on the one. A name the project
+  already has attaches that impediment instead of making a second.
+  From whom lists the people and ends with New..., which opens the
+  person form; the person is made with the impediment.
 - **What it does to the schedule.** While it is open, an item that
   waits on it cannot finish before the day it is expected; with no day
   given, or once that day has passed, not before today. A day off moves
@@ -222,13 +294,14 @@ rests on and the day it is expected.
   its own (This Row No Longer Waits on It) while the impediment stays
   open for the rest.
 - **In the table.** The Waiting on column shows the open ones by name.
+  The caret at the cell's right end lists them, to attach or let go.
   Typing a name there attaches it or makes it; several are parted by
   semicolons; emptying the cell lets the item go. A person's name typed
   there rests the impediment on that person.
 
 ## The item's page
 
-Ctrl+I, Enter on a row, a double-click on a calendar bar, or Item
+Ctrl+I, Enter on a row, a double-click on a calendar bar, or
 Details... on a card opens it. Everything on the page is saved together
 on OK, as one undo step; Cancel changes nothing.
 
@@ -269,13 +342,15 @@ foot of the page says what the page saves.
   Ticking it ticks Under way; unticking Under way unticks it. It moves
   no date. At 100 percent, untick it to call the item done.
 - **Owner.** Pick a person, or type a name; a name typed that nobody
-  has is added to People. New person... at the end of the
+  has is added to People. New... at the end of the
   list opens the People panel's own form: name, organization, email,
   role, their part. The person is made when the page is saved, and only
   if the page still names them. Typing in the box never opens that
   form.
 - **Start date, Due date.** Typed, or picked with the button beside
-  the box. The start date is the earliest the item may start. A start
+  the box. The start date is where the item starts: set sooner than
+  what the item waits on allows, it is still taken, and what it waits
+  on gives way; see A date you set lands. A start
   date on a weekend or a holiday stays on that day: it is the start
   shown, and the work is counted from the next day the task works.
   A date in the past is taken as given, before the project's own
@@ -284,8 +359,11 @@ foot of the page says what the page saves.
   date. Ticked, the task ends on its due date and is planned back
   from it by one of three: its working days, its calendar days or its
   start date. The one you set last is kept, and the page counts the
-  other two from it as you type. The Finish shows where the work ends
-  and is not typed. Unticked, the task runs forward from its start and
+  other two from it as you type. The Finish shows where the work
+  ends. Type or pick a finish and the Due date follows it, since such
+  a task ends on its due date; of the Finish and the Due date, the
+  one set last is the one kept. Unticked, the task runs forward from
+  its start and
   the due date is a flag. It is greyed for a milestone. Nothing ticks
   it but a click on it, and it is never on to begin with. See A hard
   stop, under How the schedule is computed.
@@ -380,14 +458,17 @@ under it. The choice is remembered.
   on another by finish to start, that one is shortened to end in time,
   its lag counted. It is shortened to one day and no further; a
   milestone, a group, a done task and a held task are not shortened at
-  all, and the notice says what stopped the start. An earliest start
-  later than the new day is moved back to it. The whole drag is one
-  undo step.
+  all. Where that is not enough the dependency takes an overlap, so
+  the start still lands on the day; see A date you set lands. An
+  earliest start later than the new day is moved back to it. The left
+  end stops at the task's last day. The whole drag is one undo step.
   A bar dropped on a weekend or a holiday starts there, and so does a
   start dragged onto one; the work is counted from the next day the
-  task works, and the words beside the pointer say so. A task with a
-  hard stop ends on its due date: it is not moved by its middle or by
-  its right end, and the words beside the pointer say that too.
+  task works, and the words beside the pointer say so. A task that
+  ends on its due date, by a hard stop or because it repeats, is
+  carried whole by its middle and its due date goes with it; its
+  right end moves its due date, and its left end its start. The words
+  beside the pointer say which.
   A bar runs from the first day of its work to the last, across the
   weekends and holidays between.
 - **The line under the timeline.** A scroll bar with a red grip at
@@ -449,7 +530,7 @@ a shape or a pattern, so none is told by color alone.
 | A cyan bracket: a line with a short tick down at each end | A group, over the span of its items. |
 | A solid red diamond | A milestone, on its own row. |
 | An open diamond | A go or no-go. |
-| A heavy yellow outline with round ends round a task, from its start to its finish, a hair of the ground between it and the line: the yellow of Hold, #FFD412 in the Dark theme and #7B6400 in the Light. Round a milestone, a yellow edge standing off its diamond | On the critical path: a delay to this item delays the project. Open items only; a finished one wears none. Inside the outline a finished part shows as its line, and the outline stands in for its ring. |
+| A heavy blue outline with round ends round a task, from its start to its finish, a hair of the ground between it and the line: the blue of a group's bracket, #46C7EB in the Dark theme and #138DAF in the Light. Round a milestone, a blue edge standing off its diamond | Critical: the next step in a series of linked items. It is open, it is linked to another item, and everything it waits on is done. An item called done wears none. Inside the outline a finished part shows as its line, and the outline stands in for its ring. |
 | A row of dashes under the mark, white and red by turns, at one height on every row | The baseline's dates, once Project, Set Baseline has been used. |
 | A thin blue-gray line from the end of one item to the start of the next | A dependency. It has no arrowhead. |
 | An open capsule with a thin edge in the task's red, further along the task's own row | An occurrence still to come, of a task that repeats or of an item in its stack: where it will stand when that due date comes round. It cannot be picked or dragged. |
@@ -460,10 +541,12 @@ a shape or a pattern, so none is told by color alone.
 | A yellow ring before the item, and yellow stripes leaning back after its line | Held: the item waits on an impediment, and the stripes are the wait. |
 | A small solid arrowhead before the item | Ready to start. |
 | A red flag: a pole through the row with a pennant at the top | A due date. The pennant is solid when the date is near or missed, and open while it is ahead. |
-| A cyan line down the chart | Today. It wears the group's color. |
+| A cyan line down the chart | Today. It wears the group's color, as the critical outline does. |
 
-The table's Flags column says Critical on each item the timeline
-outlines, and the Calendar outlines their bars too.
+The table's Flag column says Critical on each item the timeline
+outlines, and the Calendar outlines their bars too. A group's Flag
+says Critical when an item inside it is outlined; the group itself
+wears no outline.
 
 **The signs in the table.** Each row of the project's table has a sign
 at the left of its name. The colors are the timeline's own.
@@ -488,7 +571,7 @@ marked. Its colors are the timeline's.
 - Each task is a bar across its days, a piece in every week it
   crosses. An end is round where the task starts and where it ends, as
   a bar of the timeline is, and square where the task runs on into
-  another week. A critical task's bar is outlined in yellow, a hair
+  another week. A critical task's bar is outlined in blue, a hair
   of the ground inside the outline. A milestone is a diamond on its
   day. A due date is a small pennant on its day.
 - The occurrences still to come of a task that repeats, and of each
@@ -508,8 +591,24 @@ marked. Its colors are the timeline's.
   day, so the two toggles are greyed there, as is Zoom, and the line
   under the timeline is not shown.
 - A click on a bar picks its row in the table; a double-click opens
-  the item's page. The calendar is for reading: dates are changed in
-  the table or on the item's page.
+  the item's page.
+- **Drag a bar** and the item starts on the day you drop it on. It
+  keeps its working days, so it is laid again across the weekends and
+  holidays between. Whatever part of the bar you take hold of, its
+  start goes to the day under the pointer when you let go.
+- **Drag an edge.** The left edge of a task's first day moves its
+  start alone, and the right edge of its last day its finish alone;
+  the working days are counted again. The pointer turns to a
+  two-headed arrow over an edge. A milestone and a folded group have
+  no edges and are carried whole. The left edge stops at the task's
+  last day.
+- While a bar is held, the days it would cover are outlined and the
+  words beside the pointer say what letting go will do. The wheel
+  still moves the weeks, so a bar can be carried to a week that was
+  out of sight. Let go on the day you took hold of, or off the days,
+  and nothing changes. A drop is one undo step.
+- These are the timeline's own edits, and its rules hold: see Drag a
+  task, above, and A date you set lands.
 - Go to Today (Ctrl+T) brings this week into view.
 - The middle mouse button, held and dragged, moves the calendar up
   and down. Its seven days fill its width, so nothing moves sideways.
@@ -547,8 +646,8 @@ head counts its cards. A new item starts under To do.
   - Review: marked in review, and under way. No date moves, and its
     progress stays as it is.
   - Done: 100 percent, and no longer in review.
-  - Leaving Hold clears what the card waited on, and the notice names
-    any other task that was waiting on the same thing.
+  - Leaving Hold clears what the card waited on. Any other task that
+    was waiting on the same thing is let go with it.
   - Leaving Review clears the mark. A card at 100 percent moved from
     Review to In progress or To do goes back to 0 percent.
   - Reaching 100 percent, by the slider on the item's page or by 100
@@ -647,11 +746,21 @@ date of the item's own, which may be earlier than the project's.
   milestone after it moves with it.
 - **Loops.** A dependency that would make an item wait on itself is
   refused, and the message names the loop.
-- **Critical path and float.** An item is critical when any delay to it
-  delays the project's finish. Float is how many working days an item
-  can slip before that happens. The timeline and the Calendar outline
-  the open items that are critical, and the Flags column says so on
-  each.
+- **The next step, and float.** An item is critical when it is the
+  next step in a series of linked items: a task or a milestone that
+  is not yet called done, that a dependency joins to at least one
+  other item, and that waits on nothing still open. What it waits on
+  is met as Ready counts it: an item it follows finish to start, or
+  finish to finish, is done; an item it follows start to start, or
+  start to finish, has begun. Work at 100 percent that waits in
+  review is not yet called done, so it stays the marked step until
+  it is. An item with no dependency to or from it is never critical.
+  Where two chains run side by side, each has its own next step. The
+  timeline and the Calendar outline the critical items, and the Flag
+  column says so on each. Float is how many working days an item can
+  slip before the project's finish moves. It does not decide the
+  mark. The workbook gives it, and so do the timeline, when the
+  pointer rests on an item, and the status line.
 - **Baseline.** Project, Set Baseline keeps today's dates beside the
   live ones. The table's Var. column gives the drift in working days,
   and the row of dashes under each mark on the timeline stands on the
@@ -669,8 +778,10 @@ date of the item's own, which may be earlier than the project's.
     work ends the last working day before it.
   - **By its start date.** A start date of Monday March 8 and a due
     date of Friday March 19 give the task the 10 working days from
-    one to the other. A start date after the due date is refused in
-    words.
+    one to the other. A start date set after the due date moves the
+    task whole: it starts that day, keeps its working days, and its
+    due date goes with it. A tick on Hard Stop for a task whose start
+    date is already after its due date is refused in words.
   - **By its calendar days.** The due date is the last of them. 7
     calendar days due Wednesday March 31 start Thursday March 25, and
     the task has the 5 working days in them. 60 calendar days due
@@ -689,10 +800,12 @@ date of the item's own, which may be earlier than the project's.
     February 25, ahead of the project. A due date already in the
     past is planned back from the same way: five days due Friday
     February 12 stand February 8 to 12.
-  - **What is refused, in words.** Dragging the bar whole, dragging
-    its right end, and typing its finish: it ends on its due date.
-    Dragging its left end moves the start, through whichever of the
-    three the task keeps.
+  - **Moved by hand.** The task ends on its due date, so its finish
+    set by hand is its due date moved: typing or picking its finish,
+    and dragging its right end, move the due date, and what the task
+    keeps is counted again. Dragging the bar whole carries the task
+    and its due date together. Dragging its left end moves the start,
+    through whichever of the three the task keeps.
   - **Off again.** Untick Hard Stop and the task runs forward again
     with the working days it had: from the start date it kept, if it
     kept one, and otherwise from the project's start or from what it
@@ -702,6 +815,46 @@ date of the item's own, which may be earlier than the project's.
     a length of 0 days, takes the hard stop off too.
   - **Only by hand.** Nothing in the app ticks Hard Stop but a click
     on the tick, and no new task has it.
+- **A date you set lands.** A start, a finish or a due date is taken
+  on the day you set it, wherever you set it: the table, a cell's
+  calendar, the item's page, the timeline, the calendar. No date is
+  refused for where its day falls. What gives way:
+  - **A start sooner than what the task waits on allows.** A task it
+    waits on by finish to start is cut short to end in time, down to
+    one day. Where that is not enough, or the other is a milestone,
+    a group, done, held, or ends on a due date of its own, the
+    dependency takes an overlap: `3` becomes `3FS-2`. The task then
+    starts on the day set, and still moves later when what it waits
+    on runs later. The date a task already has, typed again into its
+    Start cell, lands the same way: a task that what it waits on had
+    pushed later comes back to that day. An overlap of more than
+    2,000 working days is not kept: the dependency is removed, and
+    the History says so.
+  - **A dependency of the task's group.** Where the group is what
+    waits, the overlap goes on the group's dependency, and the rest
+    of the group may start sooner with it.
+  - **A start date on a group above.** A task's own start date is
+    where it starts, whatever start date a group above it has. A
+    task with no start date of its own takes the latest start date
+    of the groups above it. Setting a group's start date brings up
+    to it the tasks in the group whose own start dates were sooner.
+  - **A date that crosses the task's other end** moves the task
+    whole, with its working days kept: a finish before its start, a
+    start after the due date of a task that ends on its due date, a
+    due date before the start date such a task keeps.
+  - **A task that ends on its due date,** by a hard stop or because
+    it repeats: its finish is its due date, so a finish set by hand
+    moves the due date.
+  - **Still refused, in words.** Text that is not a date; a day
+    outside 1990 to 2199; a length over 5,000 working days; a finish
+    on a group, and a group's start edge pulled on the timeline, a
+    group's dates being those of what it holds; a start sooner than
+    its plan for a task that comes before the repeating task in a
+    group ticked to repeat; and a tick on Hard Stop or a period in
+    Repeats for a task whose start date is after its due date.
+  - **A milestone that waits on an open impediment** stands on the
+    day it is held to, whatever start it is given, until the
+    impediment is cleared.
 - **A start date on a day off.** A start date on a weekend or a
   holiday stays on that day. A 2-day task given Saturday March 13,
   2027 starts that Saturday and finishes Tuesday March 16: its two
@@ -878,7 +1031,7 @@ Tasks tab and both exports, worst first:
 | Due soon | The due date is within the second warning (3 days unless changed). |
 | Due ahead | The due date is within the first warning (14 days unless changed). |
 | Hold | The item waits on an open impediment. |
-| Critical | A delay to this item delays the project. |
+| Critical | The next step in a series of linked items: open, linked, and waiting on nothing still open. |
 | Ready | Not started, and nothing holds it: it can be started today. |
 | Done | Finished. |
 
@@ -907,7 +1060,9 @@ dependencies and owners, with no dates and no progress.
   under a new name.
 - To edit a template, pick it in the list at the top of the Project
   tab, where templates follow the projects as "Template: name". New
-  Project offers every template under "Start from".
+  Project offers every template under "Start from". The list ends
+  with New..., which opens the New Project form; Cancel there leaves
+  the project that was shown.
 
 ## Files and safety
 
@@ -921,7 +1076,9 @@ dependencies and owners, with no dates and no progress.
   first Save asks where to keep the portfolio as a `.pjtr` file,
   offering the same folder and the same name, and the `.dgantt` file
   is left exactly as it was. From then on Save writes the `.pjtr`
-  file. Delinio Gantt does not open a `.pjtr` file.
+  file. Delinio Gantt does not open a `.pjtr` file. The app says
+  nothing when such a file is opened or first saved; picking the
+  `.dgantt` file itself in the Save dialog is refused, in words.
 - **Backup.** The first save over an existing file in a session keeps
   the previous one beside it as `name.pjtr.bak`.
 - **Recovery copy.** While you work, the app keeps a recovery copy of
@@ -937,7 +1094,12 @@ dependencies and owners, with no dates and no progress.
 - **The toolbar's place.** Edit, Settings..., Toolbar: Top or Left,
   one at a time; with neither ticked it is hidden. View, Toolbar
   hides and shows it where it stood.
-- **Hot keys.** Edit, Hot Keys... rebinds any command.
+- **Hot keys.** Edit, Hot Keys... rebinds any command. The commands
+  of the Task menu are listed under Task. A hot keys file kept by
+  1.14 is brought forward when it is read: Alt+Right on Group and
+  Alt+Left on Ungroup, the keys the two had, become Ctrl+G and
+  Ctrl+U. A key you chose yourself for either is kept, and the old
+  key stays where another of your commands already holds the new one.
 
 ## People and roles
 
@@ -948,7 +1110,7 @@ portfolio has exactly one Owner.
   yourself with the role Owner, or give yourself the role, and the
   placeholder becomes you: there is no second person to remove.
 - Later, giving the role to someone else hands it over: the former
-  Owner becomes an Admin, and the notice says so.
+  Owner becomes an Admin.
 
 This build records the roles and every change with its author, and does
 not enforce them: whoever opens the file can edit it. They are kept so
@@ -1009,9 +1171,9 @@ this machine today is by export: PDF or Excel.
 - The table, the chart, the calendar and a card's picture are painted
   surfaces: a screen reader does not read their cells in this build.
   The table and the board are fully usable by keyboard; the calendar is
-  read with the mouse, and everything it shows is in the table.
-- Rows are dragged with the mouse. By keyboard, Alt+arrows move, indent
-  and outdent them.
+  worked with the mouse, and everything it shows is in the table.
+- Rows are dragged with the mouse. By keyboard, Alt+Up and Alt+Down
+  move them, and Ctrl+G and Ctrl+U group and ungroup them.
 - The signs and the due flag are on the screen's table only. A late
   ring and a held ring differ by color alone; the Flag column says
   which.
@@ -1106,7 +1268,35 @@ this machine today is by export: PDF or Excel.
 - On weekends is on the item's page only: the table has no column for
   it, and neither export says it. Pointing at the task's bar does.
 - A right-click on the chart opens no menu.
-- The calendar is read-only.
+- **Dragging on the calendar.** A bar is dragged with the mouse only.
+  The calendar does not scroll by itself when a held bar reaches its
+  top or its bottom; turn the wheel while you hold the bar. An
+  occurrence still to come is not dragged, as it is not picked.
+- **Nothing confirms an export.** After a PDF or a workbook is
+  written, nothing on screen says so; the file is in the folder you
+  chose. Only a failure speaks, and a workbook that could not hold
+  the whole change record.
+- **Nothing explains the first save of a `.dgantt` file.** Such a
+  file opens with no remark, and its first Save opens the Save
+  dialog on the same folder and name with `.pjtr`.
+- **A file from 1.14 and a group's start date.** In 1.14 a start date
+  on a group held every task in the group, a task with a sooner
+  start date of its own included. A portfolio last saved by 1.14
+  opens showing the dates 1.14 showed: each such task is given the
+  group's date as its own start date. Nothing else in the file is
+  changed, and the next save keeps it.
+- **A list's tick is how things stood when it opened.** A pick closes
+  the list, and the next opening shows the new state.
+- **A list pick in Depends on is finish to start, with no lag.** Any
+  other kind, and a lag, are typed in the cell or set on the item's
+  page. A pick on a ticked row takes that dependency off whatever its
+  kind or lag.
+- **Days on the slider stops at 60,** or at the task's own length
+  where that is more; a longer length is typed in the cell.
+- **A group's Flag still says Critical** when an item inside it is
+  the next step. The group wears no outline.
+- **One blue for three marks.** The critical outline, a group's
+  bracket and the today line wear the same blue.
 - One calendar for the whole portfolio. A task can be set to work its
   weekends; nothing else about the calendar is per task or per project.
 - The federal holidays are the eleven of the United States. No other
@@ -1121,7 +1311,7 @@ this machine today is by export: PDF or Excel.
 - **A project's color.** Project Details still has its Color box and
   the file still keeps the color. Nothing on screen
   shows it: the Portfolio page wears the group's dot in its place.
-- **The toolbar at the left.** One column of its 24 buttons is 907
+- **The toolbar at the left.** One column of its 24 buttons is 917
   units tall. In a window under about 1,000 units high (an estimate
   from that measure and the bars above and below it) the column wraps
   into a second; at 620 high it stands 13 and 11. The toolbar has two
@@ -1147,11 +1337,11 @@ this machine today is by export: PDF or Excel.
   MT Bold, which is read from the machine and is not shipped inside
   the app. On a machine without it the number is drawn in
   Segoe UI Bold, and the bubble and its place are the same.
-- **The yellow and the red.** The critical yellow does not hold
-  against the bars' red (2.62 to 1 in Dark, 1.05 to 1 in Light,
+- **The blue and the red.** The critical blue does not hold
+  against the bars' red (1.90 to 1 in Dark, 1.42 to 1 in Light,
   measured), so it never lies on it: a hair of the ground stands
-  between. A task that is critical and on hold wears the outline and
-  Hold's stripes in the one yellow.
+  between. A task that is critical and on hold wears the blue outline
+  and Hold's yellow stripes.
 - **A task that repeats and the exports.** The PDF draws the
   occurrences that fall inside its own dates; neither export has a
   column that says a task repeats.

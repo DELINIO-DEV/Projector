@@ -1,4 +1,4 @@
-# Delinio Projector 1.14
+# Delinio Projector 1.16
 
 A Windows desktop app for running many projects at once. One portfolio
 file holds every project; each project is a list of tasks, groups,
@@ -28,15 +28,15 @@ is no account, no sign-in, no update check, and no telemetry.
 
 ## Download and install
 
-1. Download `DelinioProjector-Setup-1.14.exe` (46,128,626 bytes). It
+1. Download `DelinioProjector-Setup-1.16.exe` (46,176,088 bytes). It
    is not among this repository's files; it is attached to release
-   1.14 on the repository's Releases page, which the repository's
+   1.16 on the repository's Releases page, which the repository's
    main page links to.
 2. Check the download. In PowerShell, in the folder you downloaded it
    to, this line answers `True` when the file is the one described
    here:
 
-       (Get-FileHash .\DelinioProjector-Setup-1.14.exe -Algorithm SHA256).Hash -eq "045632f234cb8af4998d15fc7a2df20214d7d207aeb2e28fa5bf9a04b646be7f"
+       (Get-FileHash .\DelinioProjector-Setup-1.16.exe -Algorithm SHA256).Hash -eq "1d339ba5595076b9532278cd8d338614724fc8ec7f7521f96471ee48ed5cc7ac"
 
    The same SHA-256 is in [SHA256SUMS.txt](SHA256SUMS.txt).
 3. Run the installer.
@@ -54,6 +54,36 @@ The installer writes four things, all for your own Windows user:
 - an uninstall entry, so that Windows Settings can remove it;
 - the `.pjtr` file type, so that a portfolio file shows the app's
   icon and opens in Delinio Projector by a double click.
+
+**Coming from 1.15 or 1.14.** Close Delinio Projector, then run the
+1.16 installer; there is no need to uninstall the one you have first.
+It replaces it where it is installed. Your portfolio files, your
+settings and your hot keys are left as they are, and a portfolio saved
+by either opens in 1.16.
+
+## What is new in 1.16
+
+- Critical marks the next step. A task or a milestone is outlined
+  when it is the next step in a series of linked items: it is open,
+  it is linked to another item, and everything it waits on is done.
+  Until now every open item on the longest chain to the project's
+  finish was outlined. The outline is blue, the color of a group's
+  bracket.
+- The project's table has no Float column. The Excel workbook still
+  gives each item's float.
+- Item Details... is named Details.... Ctrl+I opens it, as it did.
+- An Owner, a Depends on and a Waiting on cell of the table carries a
+  caret at its right end. Click it for the list the item's page
+  offers for that field, with New... for a person, a task, a
+  milestone or an impediment.
+- A click on a Days or a Done cell opens a small slider under the
+  cell. The middle button pressed on the cell and dragged sideways
+  moves the value directly. A double click still types.
+- From whom, on the impediment's form, and the list of projects at
+  the top of the Project tab each end with New....
+
+[GUIDE.md](GUIDE.md) has the detail: Lists and sliders in the table,
+The next step, and float, and Timeline and calendar.
 
 ## First steps
 
@@ -103,8 +133,8 @@ well.
 | `third-party` | Microsoft's license and notice files for the .NET runtime the installer carries. |
 | `images` | The three pictures on this page, taken of the sample portfolio. |
 
-The installer, `DelinioProjector-Setup-1.14.exe`, is attached to
-release 1.14 on the Releases page.
+The installer, `DelinioProjector-Setup-1.16.exe`, is attached to
+release 1.16 on the Releases page.
 
 ## License
 
